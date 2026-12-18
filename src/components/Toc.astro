@@ -1,0 +1,82 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  title?: string;
+  /** Hide the title (e.g. when a surrounding <summary> already shows it). */
+  hideTitle?: boolean;
+}
+
+const { headings, title = '이 페이지에서', hideTitle = false } = Astro.props;
+---
+
+{headings.length > 0 && (
+  <nav aria-label={title} class="toc">
+    {!hideTitle && <p class="mb-3 text-xs font-bold tracking-wider text-muted uppercase">{title}</p>}
+    <ul class="space-y-1 border-l border-edge text-sm">
+      {headings.map((h) => (
+        <li>
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={h.slug}
+            class:list={[
+              '-ml-px block border-l-2 border-transparent py-1 pr-2 text-muted transition hover:text-ink',
+              h.depth >= 3 ? 'pl-7' : 'pl-4',
+            ]}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  a[aria-current='true'] {
+    border-left-color: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const slugs = [...new Set(links.map((a) => a.dataset.tocLink!))];
+  const targets = slugs
+    .map((s) => document.getElementById(s))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length > 0) {
+    const visible = new Set<string>();
+
+    const setActive = (slug: string | undefined) => {
+      for (const a of links) {
+        if (a.dataset.tocLink === slug) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+
+    const update = () => {
+      // Topmost visible heading wins; if none is visible, keep the last one scrolled past.
+      const firstVisible = targets.find((t) => visible.has(t.id));
+      if (firstVisible) return setActive(firstVisible.id);
+      const passed = targets.filter((t) => t.getBoundingClientRect().top < 100);
+      setActive(passed.at(-1)?.id);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
+        update();
+      },
+      { rootMargin: '-80px 0px -60% 0px' },
+    );
+
+    targets.forEach((t) => observer.observe(t));
+  }
+</script>

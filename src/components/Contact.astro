@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="section bg-surface">
+  <div class="container-page text-center">
+    <p class="font-mono text-sm font-semibold text-accent">Contact</p>
+    <h2 id="contact-title" class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">함께 만들 서비스가 있나요?</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-muted">프로젝트, 협업, 채용 제안 모두 편하게 메일 주세요. 빠르게 답장드리겠습니다.</p>
+    <a href={`mailto:${profile.email}`} class={`btn-primary mt-8 px-6 py-3 text-base ${focus}`}>{profile.email}</a>
+    <ul class="mt-8 flex justify-center gap-5">
+      {profile.links.map((l) => (
+        <li>
+          <a href={l.href} target="_blank" rel="noopener noreferrer" class={`rounded font-semibold text-muted transition hover:text-ink ${focus}`}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

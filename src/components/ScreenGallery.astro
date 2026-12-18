@@ -1,0 +1,261 @@
+---
+/**
+ * Full-screen product screenshot viewer ("제품 화면 보기") built on a native <dialog>.
+ * Open it from anywhere on the page with: <button data-gallery-open={id}>…</button>
+ * Multiple instances per page are fine; the script below is bundled once and uses delegation.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  id: string;
+  title: string;
+  images: { src: ImageMetadata; caption: string }[];
+}
+
+const { id, title, images } = Astro.props;
+const total = images.length;
+const titleId = `${id}-title`;
+---
+
+{
+  total > 0 && (
+    <dialog
+      id={id}
+      data-gallery
+      data-index="0"
+      aria-labelledby={titleId}
+      class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex h-full flex-col">
+        <header class="flex shrink-0 items-center gap-3 px-4 py-3 sm:px-6">
+          <h2 id={titleId} class="min-w-0 flex-1 truncate text-base font-bold sm:text-lg">
+            {title}
+          </h2>
+          <p class="shrink-0 font-mono text-sm text-white/70" aria-hidden="true">
+            <span data-gallery-current>1</span> / {total}
+          </p>
+          <button
+            type="button"
+            data-gallery-close
+            autofocus
+            aria-label="닫기"
+            class="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div
+          data-gallery-stage
+          class="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center px-4 select-none sm:px-16"
+        >
+          {images.map((image, i) => (
+            <figure
+              data-gallery-slide
+              hidden={i !== 0}
+              class="flex max-h-full max-w-full flex-col items-center gap-3"
+            >
+              <Image
+                src={image.src}
+                alt={image.caption}
+                width={1600}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+              />
+              <figcaption class="max-w-3xl text-center text-sm text-white/85 sm:text-base">
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
+
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                data-gallery-prev
+                aria-label="이전 화면"
+                disabled
+                class="absolute top-1/2 left-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 transition hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white disabled:invisible sm:left-4"
+              >
+                <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-gallery-next
+                aria-label="다음 화면"
+                class="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 transition hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white disabled:invisible sm:right-4"
+              >
+                <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </>
+          )}
+        </div>
+
+        {total > 1 && (
+          <nav aria-label="화면 목록" class="shrink-0 px-4 py-3">
+            <ol class="mx-auto flex max-w-full justify-center gap-2 overflow-x-auto">
+              {images.map((image, i) => (
+                <li class="shrink-0">
+                  <button
+                    type="button"
+                    data-gallery-thumb={i}
+                    aria-label={`${i + 1}번째 화면 보기`}
+                    aria-current={i === 0 ? 'true' : undefined}
+                    class="block overflow-hidden rounded-md opacity-50 ring-2 ring-transparent transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-white aria-[current=true]:opacity-100 aria-[current=true]:ring-white"
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      width={160}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-12 w-20 object-cover sm:h-14 sm:w-24"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <p class="sr-only" aria-live="polite" aria-atomic="true" data-gallery-live></p>
+      </div>
+    </dialog>
+  )
+}
+
+<style is:global>
+  html:has(dialog[data-gallery][open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const SWIPE_THRESHOLD = 40;
+  const openers = new WeakMap<HTMLDialogElement, HTMLElement>();
+
+  function slidesOf(dialog: HTMLDialogElement) {
+    return Array.from(dialog.querySelectorAll<HTMLElement>('[data-gallery-slide]'));
+  }
+
+  function show(dialog: HTMLDialogElement, requested: number, announce = true) {
+    const slides = slidesOf(dialog);
+    const total = slides.length;
+    if (total === 0) return;
+    const index = Math.min(Math.max(requested, 0), total - 1);
+    dialog.dataset.index = String(index);
+
+    slides.forEach((slide, i) => (slide.hidden = i !== index));
+    dialog.querySelectorAll<HTMLElement>('[data-gallery-thumb]').forEach((thumb, i) => {
+      if (i === index) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
+    });
+    const current = dialog.querySelector('[data-gallery-current]');
+    if (current) current.textContent = String(index + 1);
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const next = dialog.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    // Move focus off a button that is about to become disabled so it is not lost.
+    if (prev && index === 0 && document.activeElement === prev) next?.focus();
+    if (next && index === total - 1 && document.activeElement === next) prev?.focus();
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === total - 1;
+
+    const live = dialog.querySelector('[data-gallery-live]');
+    if (live && announce) {
+      const caption = slides[index].querySelector('figcaption')?.textContent?.trim() ?? '';
+      live.textContent = `${index + 1} / ${total}: ${caption}`;
+    }
+  }
+
+  function step(dialog: HTMLDialogElement, delta: number) {
+    show(dialog, Number(dialog.dataset.index ?? 0) + delta);
+  }
+
+  function openGallery(dialog: HTMLDialogElement, opener: HTMLElement) {
+    if (dialog.open) return;
+    openers.set(dialog, opener);
+    show(dialog, 0, false);
+    const live = dialog.querySelector('[data-gallery-live]');
+    if (live) live.textContent = '';
+    dialog.showModal();
+  }
+
+  function openDialog(): HTMLDialogElement | null {
+    return document.querySelector<HTMLDialogElement>('dialog[data-gallery][open]');
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    if (!target) return;
+
+    const opener = target.closest<HTMLElement>('[data-gallery-open]');
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.galleryOpen ?? '');
+      if (dialog instanceof HTMLDialogElement && dialog.hasAttribute('data-gallery')) {
+        event.preventDefault();
+        openGallery(dialog, opener);
+      }
+      return;
+    }
+
+    const dialog = target.closest<HTMLDialogElement>('dialog[data-gallery]');
+    if (!dialog) return;
+
+    if (target.closest('[data-gallery-close]')) dialog.close();
+    else if (target.closest('[data-gallery-prev]')) step(dialog, -1);
+    else if (target.closest('[data-gallery-next]')) step(dialog, 1);
+    else {
+      const thumb = target.closest<HTMLElement>('[data-gallery-thumb]');
+      if (thumb) show(dialog, Number(thumb.dataset.galleryThumb));
+      // Backdrop click: anything that is not the image, caption, a control, or the header.
+      else if (target === dialog || target.matches('[data-gallery-stage]')) dialog.close();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const dialog = openDialog();
+    if (!dialog) return;
+    event.preventDefault();
+    step(dialog, event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  // Return focus to the opener explicitly (Safari does not focus clicked buttons).
+  document.addEventListener(
+    'close',
+    (event) => {
+      const dialog = event.target;
+      if (!(dialog instanceof HTMLDialogElement) || !dialog.hasAttribute('data-gallery')) return;
+      const opener = openers.get(dialog);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    },
+    true,
+  );
+
+  // Horizontal swipe on the image stage.
+  let swipe: { x: number; y: number; id: number } | null = null;
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    const stage = (event.target as Element | null)?.closest('[data-gallery-stage]');
+    swipe = stage ? { x: event.clientX, y: event.clientY, id: event.pointerId } : null;
+  });
+  document.addEventListener('pointerup', (event) => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    const dialog = openDialog();
+    if (!dialog || Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+    step(dialog, dx < 0 ? 1 : -1);
+  });
+  document.addEventListener('pointercancel', () => (swipe = null));
+</script>

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Dark mode follows <html data-theme="dark">, set by the inline script in Base.astro. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens. Use as Tailwind colors: bg-paper, text-ink, text-muted, border-edge, bg-surface, text-accent, bg-accent. */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  --paper: #fafaf9;
+  --surface: #ffffff;
+  --ink: #18181b;
+  --muted: #71717a;
+  --edge: #e4e4e7;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0c0c0e;
+  --surface: #18181b;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --edge: #27272a;
+  --accent: #60a5fa;
+  --accent-ink: #0c0c0e;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    word-break: keep-all;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-24;
+  }
+  .section-title {
+    @apply text-3xl font-extrabold tracking-tight sm:text-4xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-edge px-4 py-2 text-sm font-bold text-ink transition hover:bg-surface;
+  }
+  .area {
+    @apply rounded-full bg-accent/12 px-2.5 py-0.5 text-xs font-bold text-accent;
+  }
+  .tag {
+    @apply rounded-md border border-edge px-2 py-0.5 font-mono text-xs text-muted;
+  }
+}

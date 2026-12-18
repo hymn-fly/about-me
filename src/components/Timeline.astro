@@ -1,0 +1,26 @@
+---
+interface Item {
+  company: string;
+  role: string;
+  period: string;
+  description: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="relative border-l border-edge">
+  {items.map((item) => (
+    <li class="relative pb-10 pl-8 last:pb-0">
+      <span class="absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-surface bg-accent" aria-hidden="true"></span>
+      <p class="font-mono text-sm text-muted">{item.period}</p>
+      <h3 class="mt-1 text-lg font-extrabold tracking-tight">{item.company}</h3>
+      <p class="font-semibold">{item.role}</p>
+      {item.description && <p class="mt-2 leading-relaxed text-muted">{item.description}</p>}
+    </li>
+  ))}
+</ol>
