@@ -54,6 +54,10 @@
   .container-page {
     @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
+  .page-wide .container-page {
+    /* 800px body + 2.5rem gap + 11rem toc + 4rem padding */
+    @apply max-w-[67.5rem];
+  }
   .section {
     @apply py-20 sm:py-24;
   }
@@ -70,6 +74,6 @@
     @apply rounded-full bg-accent/12 px-2.5 py-0.5 text-xs font-bold text-accent;
   }
   .tag {
-    @apply rounded-md border border-edge px-2 py-0.5 font-mono text-xs text-muted;
+    @apply rounded-md border border-edge bg-surface px-2 py-0.5 font-mono text-[0.8125rem] font-medium text-ink;
   }
 }

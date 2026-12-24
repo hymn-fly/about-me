@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="822" viewBox="0 0 1200 822" role="img" aria-labelledby="title desc">
+  <title id="title">상담 위험 발화 탐지 아키텍처</title>
+  <desc id="desc">Spring Boot가 발화 종료 이벤트를 Kafka에 발행하면 FastAPI가 구독해 원문을 조회하고 임베딩한다. 핵심 발화만 위험 유형을 분류해 MongoDB에 저장한다. 민원 또는 개인정보 관련 위험이면 Spring Boot에 알림을 전달한다. 파란 영역은 직접 구현한 FastAPI 처리 흐름이다.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c7d3e5" opacity=".48"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#52657d"/>
+    </marker>
+    <marker id="alert-arrow" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a4d19"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, Inter, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #172946; }
+      .title { font-size: 38px; font-weight: 750; letter-spacing: -.8px; }
+      .heading { font-size: 25px; font-weight: 720; }
+      .body { font-size: 23px; font-weight: 680; letter-spacing: -.35px; }
+      .note { font-size: 18px; fill: #3b4e66; }
+      .label { font-size: 18px; font-weight: 680; fill: #314e80; }
+      .badge { font-size: 18px; font-weight: 730; fill: #fff; }
+      .warm { fill: #8b471b; }
+      .node { fill: #fff; stroke: #b9c9df; stroke-width: 1.5; }
+      .step { stroke: #8aa7e3; }
+      .decision { fill: #fff9f1; stroke: #cca177; stroke-width: 1.5; }
+      .outcome { fill: #f3f6fb; stroke: #c4d1e3; stroke-width: 1.5; }
+      .wire { fill: none; stroke: #52657d; stroke-width: 2.2; stroke-linejoin: round; marker-end: url(#arrow); }
+      .api { stroke-dasharray: 7 6; }
+      .alert { stroke: #9a4d19; marker-end: url(#alert-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="822" rx="24" fill="#f7f9fd"/>
+  <rect width="1200" height="822" rx="24" fill="url(#grid)"/>
+  <text x="36" y="62" class="title">상담 위험 발화 탐지 아키텍처</text>
+
+  <rect x="36" y="106" width="270" height="680" rx="24" fill="#edf2f9" stroke="#c8d5e7" stroke-width="1.5"/>
+  <text x="58" y="145" class="heading">Spring Boot 상담 서버</text>
+  <rect x="650" y="106" width="306" height="680" rx="24" fill="#eaf1ff" stroke="#7e9ee8" stroke-width="1.8"/>
+  <text x="671" y="145" class="heading">FastAPI 탐지 서버</text>
+  <rect x="862" y="121" width="82" height="30" rx="9" fill="#2855be"/>
+  <text x="903" y="142" class="badge" text-anchor="middle">직접 구현</text>
+
+  <g>
+    <path d="M284 205H391" class="wire"/>
+    <path d="M563 205H675" class="wire"/>
+    <path d="M803 240V256" class="wire"/>
+    <path d="M675 291H284" class="wire api"/>
+    <path d="M803 326V342" class="wire"/>
+    <path d="M803 412V428" class="wire"/>
+    <path d="M931 463H1005" class="wire"/>
+    <path d="M803 498V514" class="wire"/>
+    <path d="M931 549H1005" class="wire"/>
+    <path d="M803 584V600" class="wire"/>
+    <path d="M931 635H1005" class="wire"/>
+    <path d="M803 670V686" class="wire alert"/>
+    <path d="M675 721H284" class="wire api alert"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="58" y="170" width="226" height="70" rx="14" class="node"/>
+    <text x="171" y="199" class="body">발화 종료</text>
+    <text x="171" y="224" class="note">종료 이벤트 발행</text>
+
+    <rect x="391" y="170" width="172" height="70" rx="14" class="node"/>
+    <text x="477" y="199" class="body">Kafka</text>
+    <text x="477" y="224" class="note">발화 종료 이벤트 토픽</text>
+    <text x="338" y="194" class="label">발행</text>
+    <text x="619" y="194" class="label">구독</text>
+
+    <rect x="58" y="256" width="226" height="70" rx="14" class="node"/>
+    <text x="171" y="285" class="body">발화 조회 API</text>
+    <text x="171" y="310" class="note">상담 정보 · 발화 원문 제공</text>
+    <text x="479" y="279" class="label">REST API</text>
+
+    <rect x="58" y="686" width="226" height="70" rx="14" class="decision"/>
+    <text x="171" y="715" class="body">위험 알림 수신 API</text>
+    <text x="171" y="740" class="note">상담사 화면 알림 · 건수 집계</text>
+    <text x="479" y="709" class="label warm">REST API</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="675" y="170" width="256" height="70" rx="14" class="node step"/>
+    <text x="803" y="213" class="body">발화 종료 이벤트 수신</text>
+
+    <rect x="675" y="256" width="256" height="70" rx="14" class="node step"/>
+    <text x="803" y="299" class="body">상담 정보 · 발화 원문 조회</text>
+
+    <rect x="675" y="342" width="256" height="70" rx="14" class="node step"/>
+    <text x="803" y="385" class="body">발화 임베딩 생성</text>
+
+    <path d="M803 428H899L931 463 899 498H707L675 463 707 428Z" class="decision"/>
+    <text x="803" y="458" class="body">핵심 발화인가?</text>
+    <text x="803" y="482" class="note">XGBoost</text>
+    <text x="980" y="452" class="label">아니요</text>
+    <text x="818" y="512" class="label" text-anchor="start">예</text>
+    <rect x="1005" y="428" width="159" height="70" rx="14" class="outcome"/>
+    <text x="1084.5" y="471" class="body">위험 분류 생략</text>
+
+    <rect x="675" y="514" width="256" height="70" rx="14" class="node step"/>
+    <text x="803" y="543" class="body">위험 유형 분류</text>
+    <text x="803" y="568" class="note">XGBoost</text>
+    <rect x="1005" y="514" width="159" height="70" rx="14" fill="#f0f8f3" stroke="#92b7a0" stroke-width="1.5"/>
+    <text x="1084.5" y="543" class="body">MongoDB</text>
+    <text x="1084.5" y="568" class="note">분류 결과 저장</text>
+
+    <path d="M803 600H899L931 635 899 670H707L675 635 707 600Z" class="decision"/>
+    <text x="803" y="630" class="body">민원 또는 개인정보</text>
+    <text x="803" y="655" class="body">관련 위험인가?</text>
+    <text x="980" y="624" class="label">아니요</text>
+    <text x="818" y="684" class="label warm" text-anchor="start">예</text>
+    <rect x="1005" y="600" width="159" height="70" rx="14" class="outcome"/>
+    <text x="1084.5" y="643" class="body">알림 없음</text>
+
+    <rect x="675" y="686" width="256" height="70" rx="14" class="decision"/>
+    <text x="803" y="729" class="body warm">위험 알림 전달</text>
+  </g>
+</svg>

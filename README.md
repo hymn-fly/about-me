@@ -23,3 +23,7 @@ npm run build    # astro check + 정적 빌드 → dist/
 ## 예전 사이트
 
 Jekyll 이력서 사이트(2023)는 `legacy/`에 보관했습니다 (빌드에 포함되지 않음). 당시 상태는 git 태그 `legacy-jekyll`.
+
+
+## Todo
+-[ ] RAG 시스템 프론트 디자인 개선 (안내 영역과, 인용문 조항이 눈에 띄게 드러나지 않음)

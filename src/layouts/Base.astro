@@ -5,11 +5,14 @@ import { profile } from '../data/profile';
 interface Props {
   title?: string;
   description?: string;
+  /** Widen every .container-page on the page (header, content, footer). */
+  wide?: boolean;
 }
 
 const {
   title = `${profile.name} · ${profile.role}`,
   description = profile.headline,
+  wide = false,
 } = Astro.props;
 
 const nav = [
@@ -45,7 +48,7 @@ const nav = [
       } catch {}
     </script>
   </head>
-  <body>
+  <body class:list={{ 'page-wide': wide }}>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary">본문으로 건너뛰기</a>
 
     <header class="sticky top-0 z-40 border-b border-edge bg-paper/85 backdrop-blur">

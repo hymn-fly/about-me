@@ -3,7 +3,7 @@ interface Item {
   company: string;
   role: string;
   period: string;
-  description: string;
+  description: string[];
 }
 
 interface Props {
@@ -20,7 +20,11 @@ const { items } = Astro.props;
       <p class="font-mono text-sm text-muted">{item.period}</p>
       <h3 class="mt-1 text-lg font-extrabold tracking-tight">{item.company}</h3>
       <p class="font-semibold">{item.role}</p>
-      {item.description && <p class="mt-2 leading-relaxed text-muted">{item.description}</p>}
+      {item.description.length > 0 && (
+        <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-muted">
+          {item.description.map((point) => <li>{point}</li>)}
+        </ul>
+      )}
     </li>
   ))}
 </ol>

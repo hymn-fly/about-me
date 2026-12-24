@@ -19,7 +19,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
     <div class="container-page">
       <p class="font-mono text-sm font-semibold text-accent">Work</p>
       <h2 id="work-title" class="section-title mt-2">만든 것들</h2>
-      <p class="mt-3 max-w-2xl text-muted">직접 설계하고 운영한 프로젝트입니다. 케이스 스터디에서 문제와 결정 과정을 볼 수 있습니다.</p>
+      <p class="mt-3 max-w-2xl text-muted">직접 설계하고 운영한 프로젝트입니다. 상세 내용에서 풀어야 했던 문제와 결정 과정을 볼 수 있습니다.</p>
       <div class="mt-10">
         <WorkGrid entries={work} />
       </div>
