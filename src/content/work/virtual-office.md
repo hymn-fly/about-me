@@ -12,13 +12,6 @@ order: 1
 cover: ../../assets/work/virtual-office/cover.png
 coverAlt: 아바타들이 책상에 모여 앉아 있는 3D 가상 오피스 화면
 confidential: false
-gallery:
-  - src: ../../assets/work/virtual-office/screen-1.png
-    caption: 로그인 화면 (임시 이미지)
-  - src: ../../assets/work/virtual-office/screen-2.png
-    caption: 어드민 사용자 관리 (임시 이미지)
-  - src: ../../assets/work/virtual-office/screen-3.png
-    caption: 배포 파이프라인 (임시 이미지)
 ---
 
 ## 문제

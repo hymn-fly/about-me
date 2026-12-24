@@ -11,3 +11,4 @@ dist
 .astro
 .vercel
 .DS_Store
+.env*
