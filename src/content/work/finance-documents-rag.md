@@ -9,7 +9,7 @@ role: 문서 처리·검색 파이프라인, 질의응답 에이전트 및 API �
 areas: [RAG, AI, 백엔드]
 tags: [Python, LangGraph, FastAPI, Qdrant]
 order: 0
-cover: ../../assets/work/finance-documents-rag/cover.webp
+cover: ../../assets/work/finance-documents-rag/cover-soft-ui.png
 coverAlt: 검색에 사용한 문서의 발행사인 하나은행·카카오뱅크·삼성화재 로고와 하나은행 약관 답변 및 인용 조항을 보여주는 화면
 repo: https://github.com/hymn-fly/finance-documents-rag
 gallery:
