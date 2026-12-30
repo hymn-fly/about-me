@@ -7,7 +7,7 @@ period: 2023.01 ~ 2024.06
 role: 백엔드 리드 겸 프론트엔드 (백엔드 1명, 동기화 서버 1명, Unity 4명, DevOps 1명)
 company: LG U+
 areas: [백엔드, 프론트엔드, CI/CD]
-tags: [Java 17, Spring Boot, PostgreSQL, Redis, Vue 3, TypeScript, AWS, Docker]
+tags: [Java 17, Spring Boot, PostgreSQL, Redis, Vue 3, TypeScript, AWS, Docker, Websocket]
 order: 1
 cover: ../../assets/work/virtual-office/cover.png
 coverAlt: 아바타들이 책상에 모여 앉아 있는 3D 가상 오피스 화면
