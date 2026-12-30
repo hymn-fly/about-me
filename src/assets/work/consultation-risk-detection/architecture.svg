@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="822" viewBox="0 0 1200 822" role="img" aria-labelledby="title desc">
   <title id="title">상담 위험 발화 탐지 아키텍처</title>
-  <desc id="desc">Spring Boot가 발화 종료 이벤트를 Kafka에 발행하면 FastAPI가 구독해 원문을 조회하고 임베딩한다. 핵심 발화만 위험 유형을 분류해 MongoDB에 저장한다. 민원 또는 개인정보 관련 위험이면 Spring Boot에 알림을 전달한다. 파란 영역은 직접 구현한 FastAPI 처리 흐름이다.</desc>
+  <desc id="desc">Spring Boot가 발화 종료 이벤트를 Kafka에 발행하면 FastAPI 탐지 서버가 원문을 조회해 외부 GPU 서버의 FastAPI로 보낸다. 반환된 임베딩 벡터로 핵심 발화를 선별하고 위험 유형을 분류해 MongoDB에 저장한다. 민원이나 개인정보 관련 위험이 감지되면 탐지 서버가 Spring Boot에 알리고, Spring Boot가 WebSocket으로 데스크톱 앱에 알림을 전송한다. 파란 영역은 직접 구현한 FastAPI 처리 흐름이다.</desc>
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#c7d3e5" opacity=".48"/>
@@ -47,6 +47,9 @@
     <path d="M803 240V256" class="wire"/>
     <path d="M675 291H284" class="wire api"/>
     <path d="M803 326V342" class="wire"/>
+    <path d="M675 358H494" class="wire api"/>
+    <path d="M494 398H675" class="wire"/>
+    <path d="M171 686V562H365" class="wire alert"/>
     <path d="M803 412V428" class="wire"/>
     <path d="M931 463H1005" class="wire"/>
     <path d="M803 498V514" class="wire"/>
@@ -73,9 +76,22 @@
     <text x="171" y="310" class="note">상담 정보 · 발화 원문 제공</text>
     <text x="479" y="279" class="label">REST API</text>
 
+    <rect x="334" y="328" width="160" height="100" rx="14" fill="#f4f0ff" stroke="#a99ad4" stroke-width="1.5"/>
+    <text x="414" y="358" class="body">외부 GPU 서버</text>
+    <text x="414" y="385" class="label">FastAPI</text>
+    <text x="414" y="410" class="note">발화 임베딩 생성</text>
+    <text x="584" y="347" class="label">발화 텍스트 전송</text>
+    <text x="584" y="424" class="label">임베딩 벡터 반환</text>
+
+    <rect x="365" y="518" width="228" height="88" rx="18" class="decision"/>
+    <text x="479" y="555" class="body warm">데스크톱 앱</text>
+    <text x="479" y="584" class="note">위험 알림 표시</text>
+    <text x="187" y="548" class="label warm" text-anchor="start">WebSocket</text>
+    <text x="187" y="591" class="label warm" text-anchor="start">알림 전송</text>
+
     <rect x="58" y="686" width="226" height="70" rx="14" class="decision"/>
     <text x="171" y="715" class="body">위험 알림 수신 API</text>
-    <text x="171" y="740" class="note">상담사 화면 알림 · 건수 집계</text>
+    <text x="171" y="740" class="note">위험 건수 집계</text>
     <text x="479" y="709" class="label warm">REST API</text>
   </g>
 
@@ -84,10 +100,10 @@
     <text x="803" y="213" class="body">발화 종료 이벤트 수신</text>
 
     <rect x="675" y="256" width="256" height="70" rx="14" class="node step"/>
-    <text x="803" y="299" class="body">상담 정보 · 발화 원문 조회</text>
+    <text x="803" y="299" class="body">상담 정보 · 원문 조회</text>
 
     <rect x="675" y="342" width="256" height="70" rx="14" class="node step"/>
-    <text x="803" y="385" class="body">발화 임베딩 생성</text>
+    <text x="803" y="385" class="body">임베딩 벡터 요청</text>
 
     <path d="M803 428H899L931 463 899 498H707L675 463 707 428Z" class="decision"/>
     <text x="803" y="458" class="body">핵심 발화인가?</text>

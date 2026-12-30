@@ -22,12 +22,13 @@ compactCover: true
 
 FastAPI 탐지 서버에서 **발화 종료 이벤트를 받는 단계부터 위험 알림을 전달하는 단계까지** 구현했습니다.
 
-![상담 위험 발화 탐지 아키텍처. Spring Boot가 Kafka에 발화 종료 이벤트를 발행하면 FastAPI가 원문을 조회해 임베딩하고, 핵심 발화만 위험 유형을 분류한다. 분류 결과는 MongoDB에 저장하고 민원이나 개인정보 관련 위험이면 Spring Boot로 알림을 보낸다.](../../assets/work/consultation-risk-detection/architecture.svg)
+![상담 위험 발화 탐지 아키텍처. Spring Boot가 발화 종료 이벤트를 Kafka에 발행하면 FastAPI 탐지 서버가 원문을 조회해 외부 GPU 서버의 FastAPI로 보낸다. 반환된 임베딩 벡터로 핵심 발화를 선별하고 위험 유형을 분류해 MongoDB에 저장한다. 민원이나 개인정보 관련 위험이 감지되면 탐지 서버가 Spring Boot에 알리고, Spring Boot가 WebSocket으로 데스크톱 앱에 알림을 전송한다.](../../assets/work/consultation-risk-detection/architecture.svg)
 *파란 영역은 직접 구현한 FastAPI 탐지 서버의 처리 흐름입니다.*
 
 1. Spring Boot 서버가 발화 종료 이벤트를 Kafka에 발행하면, 탐지 서버가 이벤트를 받아 조회 API에서 발화 원문을 가져옵니다.
-2. 발화 텍스트를 임베딩한 뒤, XGBoost로 핵심 발화인지 판정합니다. 맥락을 거의 담고 있지 않은 짧은 응답은 이 단계에서 걸러 위험 분류를 건너뜁니다.
+2. 탐지 서버가 외부 GPU 서버의 FastAPI에 발화 텍스트를 보내 임베딩 벡터를 받습니다. 이 벡터를 XGBoost에 입력해 핵심 발화인지 판정합니다. 맥락을 거의 담고 있지 않은 짧은 응답은 이 단계에서 걸러 위험 분류를 건너뜁니다.
 3. 핵심 발화는 별도의 XGBoost 분류기로 위험 유형을 판정합니다. 분류 결과는 MongoDB에 저장되며, 민원이나 개인정보 관련 위험으로 판정된 경우 Spring Boot의 수신 API로 알림을 전달합니다.
+4. Spring Boot는 WebSocket 연결을 통해 데스크톱 앱에 위험 알림을 전송합니다.
 
 ## 아키텍처 결정
 
