@@ -3,9 +3,9 @@
 export const profile = {
   name: '길근오',
   role: 'AI Engineer',
-  headline: 'AI 가 단순히 만들어준 코드가 아닌 실제 구현 가능한 제품을 만듭니다.',
+  headline: '코드가 아닌 실제 문제를 해결하는 제품을 만듭니다.',
   intro:
-    '백엔드, 프론트엔드를 직접 구현하고 실제 운영한 경험이 있습니다. 현재는 AI 코딩 도구들을 활용해 저만의 소프트웨어 팩토리를 만들고 있습니다.',
+    '백엔드, 프론트엔드 구현 및 운영 경험 보유, AI를 활용하여 제조업의 문제를 푸는 것에 관심이 많습니다.',
   email: 'rlfrmsdh1@gmail.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/hymn-fly' },
@@ -57,8 +57,9 @@ export const career = [
 ];
 
 export const skills = [
-  { group: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'JPA', 'MyBatis', 'TypeScript', 'Node.js'] },
-  { group: 'Data', items: ['MySQL', 'Redis', 'DynamoDB'] },
-  { group: 'Frontend', items: ['Vue.js', 'TypeScript'] },
-  { group: 'DevOps', items: ['Docker', 'AWS', 'GitHub Actions', 'Jenkins', 'Prometheus', 'Grafana'] },
+  { group: 'Languages', items: ['Java(Advanced)', `Kotlin`, 'TypeScript', 'Python(Advanced)'] },
+  { group: 'Frameworks', items: ['Vue.js', 'SpringBoot', 'FastAPI'] },
+  { group: 'Data', items: ['MySQL', 'Redis', 'MongoDB'] },
+  { group: 'AI/ML', items: ['PyTorch', 'TensorFlow', 'OpenCV', 'LangGraph'] },
+  { group: 'DevOps', items: ['Docker', 'AWS', 'GitHub Action', 'Jenkins'] },
 ];
